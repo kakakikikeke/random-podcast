@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/mmcdole/gofeed v1.7.0
-	golang.org/x/net v0.63.0
+	golang.org/x/net v0.64.0
 )
 
 require (
