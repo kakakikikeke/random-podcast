@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"github.com/kakakikikeke/random-podcast/config"
+	"github.com/kakakikikeke/random-podcast/external"
 	"github.com/kakakikikeke/random-podcast/handler"
 	"github.com/kakakikikeke/random-podcast/repository"
 	"github.com/kakakikikeke/random-podcast/service"
@@ -14,6 +15,13 @@ import (
 func main() {
 	// Load configuration
 	cfg := config.NewConfig()
+
+	ipClient := &http.Client{Timeout: cfg.HTTPClientTimeout}
+	if outboundIP, err := external.FetchOutboundIPv4(ipClient); err != nil {
+		log.Printf("Unable to determine outbound IPv4 address: %v", err)
+	} else {
+		log.Printf("Outbound IPv4 address: %s", outboundIP)
+	}
 
 	// Initialize template
 	indexTmpl, err := template.ParseFiles("index.html")
