@@ -1,5 +1,7 @@
 body {
     margin: 0;
+    min-height: 100%;
+    overflow-x: hidden;
     animation: fadeIn 3s ease 0s 1 normal;
     -webkit-animation: fadeIn 3s ease 0s 1 normal;
 }
@@ -104,23 +106,22 @@ body {
 
 #bg_color {
     position: fixed;
-    top: 0;
-    right: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
+    height: 100dvh;
     background-color: #A4A4A4;
     background-image: linear-gradient(to left, transparent, white);
 }
 
 #bg_img {
     position: fixed;
-    top: 0;
-    right: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
+    height: 100dvh;
     background-image: url('/static/podcast_icon.png');
     background-repeat: no-repeat;
-    background-attachment: fixed;
     background-size: 60%, 100%;
     background-position: right top;
     opacity: 0.2;
@@ -220,10 +221,17 @@ a:hover:not(.btn) {
     }
 
     #menu {
-        width: calc(100vw - 40px);
+        position: fixed;
+        inset: 0 auto auto 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
         padding: 96px 24px 32px;
-        margin: -80px 0 0 -24px;
+        margin: 0;
         box-sizing: border-box;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
     }
 
     #bg_img {
